@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero minimal | Elizabeth Terán</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Variante 3 — Minimalista suave "Jacaranda"
+         Instrument Serif (titulares) + Hanken Grotesk (texto).
+         Bruma lila, mucho aire, una sola foto con esquinas suaves. */
+      :root {
+        --bruma: #f4f2f7;
+        --blanco: #ffffff;
+        --jacaranda: #8d7bc4;
+        --lila-profundo: #3e3557;
+        --musgo: #6b7a55;
+        --display: "Instrument Serif", Georgia, serif;
+        --texto: "Hanken Grotesk", system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        background: var(--bruma);
+        color: var(--lila-profundo);
+        font-family: var(--texto);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+      a:focus-visible { outline: 2px solid var(--jacaranda); outline-offset: 4px; border-radius: 4px; }
+
+      .barra { display: flex; justify-content: space-between; align-items: center; max-width: 1080px; margin: 0 auto; padding: 1.75rem 1rem; }
+      .barra > a { font-family: var(--display); font-size: 1.4rem; color: var(--lila-profundo); text-decoration: none; }
+      .barra ul { display: flex; gap: 2rem; list-style: none; }
+      .barra ul a { color: var(--lila-profundo); text-decoration: none; font-size: 0.95rem; }
+      .barra ul a:hover { color: var(--jacaranda); }
+
+      .hero {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 3rem 1rem 6rem;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 5rem;
+        align-items: center;
+      }
+      .hero h1 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: clamp(3rem, 7vw, 6rem);
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+      .hero p { margin-top: 1.75rem; max-width: 40ch; color: #5a5270; }
+      .hero .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2.5rem; }
+      .boton {
+        display: inline-block;
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        background: var(--lila-profundo);
+        color: var(--blanco);
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.25s;
+      }
+      .boton:hover { background: var(--jacaranda); }
+      .enlace { color: var(--lila-profundo); text-underline-offset: 5px; }
+
+      .foto { position: relative; }
+      .foto img {
+        display: block; width: 100%; height: auto;
+        aspect-ratio: 4 / 5.4; object-fit: cover; object-position: 50% 70%;
+        border-radius: 28px;
+      }
+      .foto::before {
+        content: ""; position: absolute; inset: 1.5rem -1.5rem 1.9rem 1.5rem;
+        border-radius: 28px; background: #e4def1; z-index: -1;
+      }
+      .foto figcaption { margin-top: 2rem; font-size: 0.875rem; color: #6f6788; text-align: right; }
+
+      @media (max-width: 820px) {
+        .barra ul { display: none; }
+        .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 1rem; text-align: left; }
+        .foto { max-width: 340px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="barra">
+      <a href="#">Elizabeth Terán</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#libros">Libros</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#escritora">Escritora</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Historias que se leen despacio y se quedan.</h1>
+          <p>Elizabeth Terán es una escritora mexicana de Ciudad Victoria. Sus novelas hablan de amor, de familia y de la fuerza para volver a empezar.</p>
+          <div class="acciones">
+            <a class="boton" href="#libros">Ver los libros</a>
+            <a class="enlace" href="#escritora">Sobre la autora</a>
+          </div>
+        </div>
+        <figure class="foto">
+          <img
+            src="./assets/images/new/mirador-granada-1100.webp"
+            srcset="./assets/images/new/mirador-granada-640.webp 640w, ./assets/images/new/mirador-granada-1100.webp 1100w"
+            sizes="(max-width: 820px) 340px, 380px"
+            width="1100" height="1956"
+            alt="Elizabeth Terán en un mirador de la Alhambra, con Granada al fondo"
+          />
+          <figcaption>Granada, desde la Alhambra</figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>
