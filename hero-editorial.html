@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero editorial | Elizabeth Terán</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Variante 1 — Editorial "Patio nazarí"
+         Gloock (titulares) + Spectral (texto). Fondo arrayán, foto en arco. */
+      :root {
+        --arrayan: #1e3329;
+        --estuco: #efe3d3;
+        --piedra: #b79e7e;
+        --flamboyan: #b5302a;
+        --musgo: #56702f;
+        --jacaranda: #7a68a8;
+        --display: "Gloock", Georgia, serif;
+        --texto: "Spectral", Georgia, serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background: var(--arrayan);
+        color: var(--estuco);
+        font-family: var(--texto);
+        font-size: 1.125rem;
+        line-height: 1.65;
+      }
+      a:focus-visible { outline: 2px solid var(--estuco); outline-offset: 4px; }
+
+      .barra {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem 1rem;
+      }
+      .barra .firma { font-family: var(--display); font-size: 1.25rem; color: var(--estuco); text-decoration: none; }
+      .barra ul { display: flex; gap: 1.75rem; list-style: none; }
+      .barra ul a { color: var(--estuco); text-decoration: none; opacity: 0.8; }
+      .barra ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+
+      .hero {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem 5rem;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 4rem;
+        align-items: end;
+      }
+      .hero h1 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: clamp(3.5rem, 9vw, 8.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+      }
+      .hero h1 span { display: block; padding-left: 0.6em; }
+      .hero .lema {
+        margin-top: 2rem;
+        max-width: 28ch;
+        font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+        font-style: italic;
+        line-height: 1.4;
+      }
+      .hero .acciones { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+      .boton {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        font-family: var(--texto);
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--estuco);
+        color: var(--estuco);
+      }
+      .boton.principal { background: var(--flamboyan); border-color: var(--flamboyan); }
+      .boton:hover { background: var(--estuco); color: var(--arrayan); border-color: var(--estuco); }
+
+      .novedad {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(239, 227, 211, 0.25);
+        font-size: 1rem;
+      }
+      .novedad img { width: 56px; height: auto; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+      .novedad a { color: var(--estuco); }
+
+      /* El arco: la foto de la Alhambra enmarcada como un vano nazarí */
+      .arco {
+        position: relative;
+        aspect-ratio: 3 / 4.4;
+        border-radius: 999px 999px 0 0;
+        overflow: hidden;
+        outline: 1px solid var(--piedra);
+        outline-offset: 10px;
+        animation: abrir 1.4s cubic-bezier(.2,.7,.2,1) both;
+      }
+      .arco img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+      .arco figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        padding: 2.5rem 1rem 0.75rem;
+        font-size: 0.85rem; font-style: italic;
+        background: linear-gradient(transparent, rgba(30, 51, 41, 0.85));
+      }
+      @keyframes abrir {
+        from { clip-path: inset(100% 0 0 0); }
+        to { clip-path: inset(0 0 0 0); }
+      }
+      @media (prefers-reduced-motion: reduce) { .arco { animation: none; } }
+
+      @media (max-width: 860px) {
+        .barra ul { display: none; }
+        .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 1rem; }
+        .arco { order: -1; max-width: 420px; width: 85%; margin: 0 auto; }
+        .hero h1 span { padding-left: 0.4em; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="barra">
+      <a class="firma" href="#">Elizabeth Terán</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#libros">Libros</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#escritora">Escritora</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Elizabeth <span>Terán</span></h1>
+          <p class="lema">Novelas de amor, búsqueda y plenitud, escritas con el corazón abierto.</p>
+          <div class="acciones">
+            <a class="boton principal" href="#libros">Ver los libros</a>
+            <a class="boton" href="#escritora">Conocer a la autora</a>
+          </div>
+          <p class="novedad">
+            <img src="./assets/images/new/victoria-portada-279.webp" width="279" height="445" alt="Portada de La Victoria de mi vida" />
+            <span>Nueva novela: <a href="https://www.amazon.com.mx/VICTORIA-MI-VIDA-historia-plenitud-ebook/dp/B0FW28DSK5" target="_blank" rel="noopener noreferrer"><em>La Victoria de mi vida</em></a>, su novela más reciente.</span>
+          </p>
+        </div>
+
+        <figure class="arco">
+          <img
+            src="./assets/images/new/patio-leones-1200.webp"
+            srcset="./assets/images/new/patio-leones-700.webp 700w, ./assets/images/new/patio-leones-1200.webp 1200w"
+            sizes="(max-width: 860px) 85vw, 45vw"
+            width="1200" height="2133"
+            alt="Elizabeth Terán en el Patio de los Leones de la Alhambra"
+          />
+          <figcaption>Patio de los Leones, Alhambra de Granada</figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,11 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.elizabethteran.com/</loc>
-    <lastmod>2025-10-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-13</lastmod>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/hero-sevilla-900.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/retrato-alhambra-900.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/alcazar-portada-302.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/origenes-portada-327.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/victoria-portada-279.webp</image:loc>
+    </image:image>
   </url>
-  
+  <url>
+    <loc>https://www.elizabethteran.com/el-alcazar-de-mi-vida</loc>
+    <lastmod>2026-11-24</lastmod>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/alcazar-portada-302.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.elizabethteran.com/los-origenes-de-mi-vida</loc>
+    <lastmod>2026-11-24</lastmod>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/origenes-portada-327.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.elizabethteran.com/la-victoria-de-mi-vida</loc>
+    <lastmod>2026-11-24</lastmod>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/victoria-portada-279.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.elizabethteran.com/biografia</loc>
+    <lastmod>2026-11-25</lastmod>
+    <image:image>
+      <image:loc>https://www.elizabethteran.com/assets/images/new/escritora-barcelona-1200.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.elizabethteran.com/carta</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
 </urlset>

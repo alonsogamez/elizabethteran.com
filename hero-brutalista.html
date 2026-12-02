@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero brutalista | Elizabeth Terán</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Variante 2 — Brutalista "Imprenta"
+         Archivo expandido (titulares) + IBM Plex Serif (texto).
+         Papel, tinta y un bloque rojo flamboyán. Bordes gruesos, sin sombras ni radios. */
+      :root {
+        --papel: #ffffff;
+        --tinta: #000000;
+        --flamboyan: #d62f27;
+        --jacaranda: #a99be0;
+        --musgo: #8fae5a;
+        --galera: #e6e6e6;
+        --display: "Archivo", "Arial Black", sans-serif;
+        --texto: "IBM Plex Serif", Georgia, serif;
+        --borde: 3px solid var(--tinta);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: var(--papel); color: var(--tinta); font-family: var(--texto); font-size: 1.0625rem; line-height: 1.55; }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--flamboyan); outline-offset: 2px; }
+
+      .barra {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: var(--borde);
+        font-family: var(--display);
+        font-stretch: 100%;
+        font-weight: 700;
+      }
+      .barra > a, .barra li a { display: block; padding: 0.9rem 1rem; text-decoration: none; }
+      .barra ul { display: flex; list-style: none; }
+      .barra li a { border-left: var(--borde); }
+      .barra li a:hover { background: var(--tinta); color: var(--papel); }
+
+      .hero { border-bottom: var(--borde); }
+      .hero h1 {
+        font-family: var(--display);
+        font-stretch: 125%;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: clamp(3rem, 12.5vw, 13rem);
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        padding: 1.5rem 1rem 1rem;
+        border-bottom: var(--borde);
+      }
+      .lienzo {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        border-bottom: var(--borde);
+      }
+      .foto { position: relative; border-right: var(--borde); overflow: hidden; }
+      .foto img {
+        display: block; width: 100%; height: 100%; max-height: 72vh;
+        object-fit: cover; object-position: 50% 60%;
+        filter: grayscale(1) contrast(1.1);
+      }
+      .manifiesto { display: flex; flex-direction: column; justify-content: space-between; background: var(--flamboyan); }
+      .manifiesto p { padding: 1.5rem 1rem; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; }
+      .manifiesto a.comprar {
+        display: block; padding: 1.25rem 1rem;
+        background: var(--tinta); color: var(--papel);
+        font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 1.25rem;
+        text-decoration: none; border-top: var(--borde);
+      }
+      .manifiesto a.comprar:hover { background: var(--flamboyan); }
+
+      /* La trilogía, en orden de publicación */
+      .trilogia { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; }
+      .trilogia li { border-right: var(--borde); }
+      .trilogia li:last-child { border-right: 0; }
+      .trilogia a { display: block; height: 100%; padding: 1rem; text-decoration: none; }
+      .trilogia a:hover { background: var(--c); }
+      .trilogia strong { display: block; font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
+      .trilogia span { display: block; margin-top: 0.4rem; font-style: italic; }
+      .trilogia time { display: block; font-family: var(--display); font-weight: 900; font-size: 2.5rem; line-height: 1; margin-bottom: 0.75rem; }
+
+      @media (max-width: 760px) {
+        .barra ul { display: none; }
+        .lienzo { grid-template-columns: 1fr; }
+        .foto { border-right: 0; border-bottom: var(--borde); }
+        .trilogia { grid-template-columns: 1fr; }
+        .trilogia li { border-right: 0; border-bottom: var(--borde); }
+        .trilogia li:last-child { border-bottom: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="barra">
+      <a href="#">Elizabeth Terán</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#libros">Libros</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#escritora">Escritora</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Elizabeth<br />Terán</h1>
+        <div class="lienzo">
+          <div class="foto">
+            <img
+              src="./assets/images/new/lonja-valencia-1800.webp"
+              srcset="./assets/images/new/lonja-valencia-900.webp 900w, ./assets/images/new/lonja-valencia-1800.webp 1800w"
+              sizes="(max-width: 760px) 100vw, 66vw"
+              width="1800" height="1350"
+              alt="Elizabeth Terán en la Lonja de la Seda de Valencia"
+            />
+          </div>
+          <div class="manifiesto">
+            <p>Tres novelas sobre perder, buscar y volver a empezar. Historias limpias, escritas para quien todavía cree en la familia.</p>
+            <a class="comprar" href="https://www.amazon.com.mx/VICTORIA-MI-VIDA-historia-plenitud-ebook/dp/B0FW28DSK5" target="_blank" rel="noopener noreferrer">Comprar La Victoria de mi vida</a>
+          </div>
+        </div>
+        <ol class="trilogia" id="libros">
+          <li style="--c: var(--flamboyan)">
+            <a href="https://www.amazon.com/-/es/Elizabeth-Ter%C3%A1n-ebook/dp/B09KG17SPK" target="_blank" rel="noopener noreferrer">
+              <time datetime="2021">2021</time>
+              <strong>El Alcázar de mi vida</strong>
+              <span>Una historia de amor y resiliencia</span>
+            </a>
+          </li>
+          <li style="--c: var(--musgo)">
+            <a href="https://www.amazon.com/-/es/Elizabeth-Ter%C3%A1n-ebook/dp/B0BZYLGXMM" target="_blank" rel="noopener noreferrer">
+              <time datetime="2023">2023</time>
+              <strong>Los Orígenes de mi vida</strong>
+              <span>Una historia de amor y búsqueda</span>
+            </a>
+          </li>
+          <li style="--c: var(--jacaranda)">
+            <a href="https://www.amazon.com.mx/VICTORIA-MI-VIDA-historia-plenitud-ebook/dp/B0FW28DSK5" target="_blank" rel="noopener noreferrer">
+              <time datetime="2025">2025</time>
+              <strong>La Victoria de mi vida</strong>
+              <span>Una historia de amor y plenitud</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# Herramientas locales de generación de audio (no subir a Hostinger)
+tools/tts/node_modules/
+tools/tts/.env
+tools/tts/muestra-voz.wav
+tools/tts/voz.json
