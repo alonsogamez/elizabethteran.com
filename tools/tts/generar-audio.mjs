@@ -8,7 +8,9 @@
  *   npm run simular                    # Revisa textos y segmentos sin llamar a la API
  *   npm run generar:carta              # Genera solo la carta a los lectores
  *   npm run generar:sinopsis           # Genera las sinopsis de las 3 novelas
+ *   npm run generar:alcazar            # Genera el primer capítulo de El Alcázar
  *   npm run generar:origenes           # Genera el primer capítulo de Los Orígenes
+ *   npm run generar:victoria           # Genera el primer capítulo de La Victoria
  *   npm run generar                    # Genera todas las piezas pendientes
  *   npm run generar -- --forzar        # Regenera incluso si el archivo ya existe
  *   npm run generar -- --lite          # Usa gemini-3.8-flash-lite-tts (más rápido/económico)
@@ -71,6 +73,16 @@ const PIEZAS = [
     encabezadoHablado: "La Victoria de mi vida. Una historia de amor y plenitud.",
   },
   {
+    id: "alcazar-cap1",
+    titulo: "Capítulo 1 de El Alcázar de mi vida",
+    archivoHtml: "el-alcazar-de-mi-vida.html",
+    salida: "el-alcazar-capitulo-1.wav",
+    contenedor: /<div\s+class="fragmento-texto"[^>]*>([\s\S]*?)<\/div>/i,
+    estilo:
+      "Audiolibro literario en español de México, voz íntima, cálida y matizada; respeta con naturalidad las pausas narrativas y los diálogos.",
+    encabezadoHablado: "El Alcázar de mi vida. Capítulo uno: ¡Fuiste tú!",
+  },
+  {
     id: "origenes-cap1",
     titulo: "Capítulo 1 de Los Orígenes de mi vida",
     archivoHtml: "los-origenes-de-mi-vida.html",
@@ -79,6 +91,16 @@ const PIEZAS = [
     estilo:
       "Audiolibro literario en español de México, voz íntima, cálida y matizada; respeta con naturalidad las pausas narrativas y los diálogos.",
     encabezadoHablado: "Los Orígenes de mi vida. Capítulo uno: El castillo de arena.",
+  },
+  {
+    id: "victoria-cap1",
+    titulo: "Capítulo 1 de La Victoria de mi vida",
+    archivoHtml: "la-victoria-de-mi-vida.html",
+    salida: "la-victoria-capitulo-1.wav",
+    contenedor: /<div\s+class="fragmento-texto"[^>]*>([\s\S]*?)<\/div>/i,
+    estilo:
+      "Audiolibro literario en español de México, voz íntima, cálida y matizada; respeta con naturalidad las pausas narrativas y los diálogos.",
+    encabezadoHablado: "La Victoria de mi vida. Capítulo uno: Incansable.",
   },
 ];
 

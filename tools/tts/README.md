@@ -37,10 +37,12 @@ npm run generar:carta
 npm run generar:sinopsis
 ```
 
-Genera el primer capítulo de *Los Orígenes de mi vida*:
+Genera el primer capítulo de cualquiera de las novelas:
 
 ```powershell
+npm run generar:alcazar
 npm run generar:origenes
+npm run generar:victoria
 ```
 
 O genera todo lo pendiente de una vez:
@@ -61,7 +63,9 @@ Los audios se guardan en `assets/audio/`:
 - `el-alcazar-sinopsis.wav`
 - `los-origenes-sinopsis.wav`
 - `la-victoria-sinopsis.wav`
+- `el-alcazar-capitulo-1.wav`
 - `los-origenes-capitulo-1.wav`
+- `la-victoria-capitulo-1.wav`
 
 Sube **únicamente** la carpeta `assets/audio/` (junto con los HTML/CSS/JS v4) a tu subdominio `preview`. **No subas la carpeta `tools/`.**
 
