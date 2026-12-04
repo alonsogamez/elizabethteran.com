@@ -9,7 +9,9 @@
     "generar": "node --env-file-if-exists=.env generar-audio.mjs",
     "generar:carta": "node --env-file-if-exists=.env generar-audio.mjs --solo carta",
     "generar:sinopsis": "node --env-file-if-exists=.env generar-audio.mjs --solo alcazar-sinopsis,origenes-sinopsis,victoria-sinopsis",
+    "generar:alcazar": "node --env-file-if-exists=.env generar-audio.mjs --solo alcazar-cap1",
     "generar:origenes": "node --env-file-if-exists=.env generar-audio.mjs --solo origenes-cap1",
+    "generar:victoria": "node --env-file-if-exists=.env generar-audio.mjs --solo victoria-cap1",
     "simular": "node generar-audio.mjs --dry-run"
   },
   "dependencies": {
