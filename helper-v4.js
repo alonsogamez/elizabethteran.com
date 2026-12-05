@@ -208,7 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
         estado.focus();
       } catch (err) {
         if (window.console) console.warn(err);
-        avisar("No pudimos confirmar el envío. Lo que escribiste sigue aquí: revisa tu conexión y pulsa de nuevo, o escribe al correo de abajo.", "error");
+        avisar("No pudimos confirmar el envío. Lo que escribiste sigue aquí: revisa tu conexión y pulsa de nuevo.", "error");
       } finally {
         clearTimeout(reloj);
         enviando = boton.disabled = false;
@@ -358,22 +358,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       })
     );
-  });
-
-  // ---------- Copiar correo ----------
-  seguro(() => {
-    const boton = document.getElementById("copiar-correo");
-    if (!boton || !navigator.clipboard) return;
-    boton.hidden = false;
-    boton.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(boton.dataset.correo);
-        boton.textContent = "Correo copiado";
-      } catch (e) {
-        boton.textContent = "No se pudo copiar";
-      }
-      setTimeout(() => (boton.textContent = "Copiar correo"), 2500);
-    });
   });
 
   // Funciones usadas desde atributos onclick del HTML
