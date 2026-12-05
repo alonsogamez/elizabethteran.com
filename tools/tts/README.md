@@ -30,19 +30,14 @@ Revisa primero cuántos segmentos y palabras se detectan desde los HTML v4 (sin 
 npm run simular
 ```
 
-Genera solo la carta o las sinopsis para probar rápido:
+Genera la carta o cualquiera de los primeros capítulos (los capítulos se comprimen automáticamente a `.mp3` con `ffmpeg-static`):
 
 ```powershell
 npm run generar:carta
-npm run generar:sinopsis
-```
-
-Genera el primer capítulo de cualquiera de las novelas:
-
-```powershell
 npm run generar:alcazar
 npm run generar:origenes
 npm run generar:victoria
+npm run generar:capitulos
 ```
 
 O genera todo lo pendiente de una vez:
@@ -55,18 +50,15 @@ Opciones útiles:
 - `--forzar`: vuelve a generar archivos que ya existen.
 - `--lite`: usa `gemini-3.8-flash-lite-tts` para borradores más rápidos y económicos.
 - `--voz <nombre_o_id>`: sobrescribe la voz (por ejemplo, `--voz Kore` o `--voz voice_...`).
+- `--bitrate <valor>`: ajusta la tasa de compresión MP3 (por defecto `64k`, mono 24 kHz).
+- `--concurrencia <n>`: segmentos en paralelo (por defecto `2`).
 
 ## 4. Publicación en `preview`
 
 Los audios se guardan en `assets/audio/`:
 - `carta-a-mis-lectores.wav`
-- `el-alcazar-sinopsis.wav`
-- `los-origenes-sinopsis.wav`
-- `la-victoria-sinopsis.wav`
-- `el-alcazar-capitulo-1.wav`
-- `los-origenes-capitulo-1.wav`
-- `la-victoria-capitulo-1.wav`
+- `el-alcazar-capitulo-1.mp3`
+- `los-origenes-capitulo-1.mp3`
+- `la-victoria-capitulo-1.mp3`
 
 Sube **únicamente** la carpeta `assets/audio/` (junto con los HTML/CSS/JS v4) a tu subdominio `preview`. **No subas la carpeta `tools/`.**
-
-> **Consejo para reducir peso (especialmente el Capítulo 1):** si luego comprimes cualquier `.wav` a `.mp3` con el mismo nombre (por ejemplo `los-origenes-capitulo-1.mp3`), el reproductor del sitio priorizará automáticamente el `.mp3` y dejará el `.wav` como respaldo.

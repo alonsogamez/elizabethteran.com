@@ -1,24 +1,27 @@
 /**
- * Genera audionarraciones estáticas (.wav) desde las páginas HTML v4 de preview
+ * Genera audionarraciones estáticas (.mp3 / .wav) desde las páginas HTML v4 de preview
  * usando Gemini 3.8 Flash TTS (Interactions API, v1beta).
  *
  * Los textos se leen directamente de los HTML v4 para mantener una sola fuente de verdad.
  *
  * Ejemplos de uso:
  *   npm run simular                    # Revisa textos y segmentos sin llamar a la API
- *   npm run generar:carta              # Genera solo la carta a los lectores
- *   npm run generar:sinopsis           # Genera las sinopsis de las 3 novelas
- *   npm run generar:alcazar            # Genera el primer capítulo de El Alcázar
- *   npm run generar:origenes           # Genera el primer capítulo de Los Orígenes
- *   npm run generar:victoria           # Genera el primer capítulo de La Victoria
+ *   npm run generar:carta              # Genera solo la carta a los lectores (.wav)
+ *   npm run generar:alcazar            # Genera el primer capítulo de El Alcázar (.mp3)
+ *   npm run generar:origenes           # Genera el primer capítulo de Los Orígenes (.mp3)
+ *   npm run generar:victoria           # Genera el primer capítulo de La Victoria (.mp3)
+ *   npm run generar:capitulos          # Genera los 3 primeros capítulos en .mp3
  *   npm run generar                    # Genera todas las piezas pendientes
  *   npm run generar -- --forzar        # Regenera incluso si el archivo ya existe
  *   npm run generar -- --lite          # Usa gemini-3.8-flash-lite-tts (más rápido/económico)
  *   npm run generar -- --voz Kore      # Usa una voz específica (prebuilt o voice_...)
  */
+import crypto from "node:crypto";
+import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import {
   concatenarWavs,
   extraerAudioDeInteraccion,
@@ -26,9 +29,12 @@ import {
   segmentarBloques,
 } from "./lib.mjs";
 
+const execFileAsync = promisify(execFile);
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ_PROYECTO = path.resolve(__dirname, "..", "..");
 const CARPETA_AUDIO = path.join(RAIZ_PROYECTO, "assets", "audio");
+const CARPETA_CACHE = path.join(__dirname, ".cache");
 const ARCHIVO_VOZ = path.join(__dirname, "voz.json");
 
 const PIEZAS = [
@@ -37,46 +43,18 @@ const PIEZAS = [
     titulo: "Carta a mis lectores",
     archivoHtml: "carta.html",
     salida: "carta-a-mis-lectores.wav",
+    formato: "wav",
     contenedor: /<article\s+class="carta"[^>]*>([\s\S]*?)<\/article>/i,
     estilo:
       "Cálida, íntima, serena y cercana, en español de México; ritmo pausado y emotivo como una autora leyendo una carta personal a sus lectores.",
     encabezadoHablado: "A mis lectores.",
   },
   {
-    id: "alcazar-sinopsis",
-    titulo: "Sinopsis de El Alcázar de mi vida",
-    archivoHtml: "el-alcazar-de-mi-vida.html",
-    salida: "el-alcazar-sinopsis.wav",
-    contenedor: /<section\s+class="sinopsis-libro"[^>]*>([\s\S]*?)<\/section>/i,
-    estilo:
-      "Narración literaria expresiva, pausada y envolvente en español de México, con calidez y nostalgia esperanzadora.",
-    encabezadoHablado: "El Alcázar de mi vida. Una historia de amor y resiliencia.",
-  },
-  {
-    id: "origenes-sinopsis",
-    titulo: "Sinopsis de Los Orígenes de mi vida",
-    archivoHtml: "los-origenes-de-mi-vida.html",
-    salida: "los-origenes-sinopsis.wav",
-    contenedor: /<section\s+class="sinopsis-libro"[^>]*>([\s\S]*?)<\/section>/i,
-    estilo:
-      "Narración literaria expresiva y reflexiva en español de México, con un ligero aire de intriga emocional y esperanza.",
-    encabezadoHablado: "Los Orígenes de mi vida. Una historia de amor y búsqueda.",
-  },
-  {
-    id: "victoria-sinopsis",
-    titulo: "Sinopsis de La Victoria de mi vida",
-    archivoHtml: "la-victoria-de-mi-vida.html",
-    salida: "la-victoria-sinopsis.wav",
-    contenedor: /<section\s+class="sinopsis-libro"[^>]*>([\s\S]*?)<\/section>/i,
-    estilo:
-      "Narración literaria firme, luminosa e inspiradora en español de México, con entonación poética y serena determinación.",
-    encabezadoHablado: "La Victoria de mi vida. Una historia de amor y plenitud.",
-  },
-  {
     id: "alcazar-cap1",
     titulo: "Capítulo 1 de El Alcázar de mi vida",
     archivoHtml: "el-alcazar-de-mi-vida.html",
-    salida: "el-alcazar-capitulo-1.wav",
+    salida: "el-alcazar-capitulo-1.mp3",
+    formato: "mp3",
     contenedor: /<div\s+class="fragmento-texto"[^>]*>([\s\S]*?)<\/div>/i,
     estilo:
       "Audiolibro literario en español de México, voz íntima, cálida y matizada; respeta con naturalidad las pausas narrativas y los diálogos.",
@@ -86,7 +64,8 @@ const PIEZAS = [
     id: "origenes-cap1",
     titulo: "Capítulo 1 de Los Orígenes de mi vida",
     archivoHtml: "los-origenes-de-mi-vida.html",
-    salida: "los-origenes-capitulo-1.wav",
+    salida: "los-origenes-capitulo-1.mp3",
+    formato: "mp3",
     contenedor: /<div\s+class="fragmento-texto"[^>]*>([\s\S]*?)<\/div>/i,
     estilo:
       "Audiolibro literario en español de México, voz íntima, cálida y matizada; respeta con naturalidad las pausas narrativas y los diálogos.",
@@ -96,7 +75,8 @@ const PIEZAS = [
     id: "victoria-cap1",
     titulo: "Capítulo 1 de La Victoria de mi vida",
     archivoHtml: "la-victoria-de-mi-vida.html",
-    salida: "la-victoria-capitulo-1.wav",
+    salida: "la-victoria-capitulo-1.mp3",
+    formato: "mp3",
     contenedor: /<div\s+class="fragmento-texto"[^>]*>([\s\S]*?)<\/div>/i,
     estilo:
       "Audiolibro literario en español de México, voz íntima, cálida y matizada; respeta con naturalidad las pausas narrativas y los diálogos.",
@@ -111,6 +91,10 @@ function leerArgumento(nombre) {
 
 function tieneBandera(nombre) {
   return process.argv.includes(nombre);
+}
+
+function esperar(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function resolverVoz() {
@@ -132,6 +116,34 @@ async function resolverVoz() {
   return "Aoede";
 }
 
+async function resolverFfmpeg() {
+  try {
+    const mod = await import("ffmpeg-static");
+    if (mod?.default) return mod.default;
+  } catch {
+    // Usa ffmpeg del PATH si ffmpeg-static no está instalado
+  }
+  return "ffmpeg";
+}
+
+async function convertirWavAMp3(rutaWav, rutaMp3, bitrate = "64k") {
+  const ffmpegBin = await resolverFfmpeg();
+  await execFileAsync(ffmpegBin, [
+    "-y",
+    "-i",
+    rutaWav,
+    "-codec:a",
+    "libmp3lame",
+    "-b:a",
+    bitrate,
+    "-ac",
+    "1",
+    "-ar",
+    "24000",
+    rutaMp3,
+  ]);
+}
+
 async function existeArchivo(ruta) {
   try {
     await fs.access(ruta);
@@ -148,36 +160,68 @@ function formatearDuracion(segundos) {
   return `${min}:${seg}`;
 }
 
+function hashSegmento({ modelo, voz, estilo, texto }) {
+  return crypto
+    .createHash("sha256")
+    .update(JSON.stringify([modelo, voz, estilo, texto]))
+    .digest("hex")
+    .slice(0, 12);
+}
+
 async function sintetizarSegmento(client, { modelo, voz, estilo, texto }) {
   // Gemini 3.8 TTS trata `text` estrictamente como transcripción literal:
   // las instrucciones de tono/ritmo van en `annotations` con `type: "speech_metadata"`.
-  const interaction = await client.interactions.create({
-    model: modelo,
-    input: [
-      {
-        type: "user_input",
-        content: [
+  const pausasReintentoMs = [3000, 8000, 15000, 30000];
+  let ultimoError = null;
+
+  for (let intento = 0; intento <= pausasReintentoMs.length; intento++) {
+    try {
+      const interaction = await client.interactions.create({
+        model: modelo,
+        input: [
           {
-            type: "text",
-            text: texto,
-            annotations: [
+            type: "user_input",
+            content: [
               {
-                type: "speech_metadata",
-                style: estilo,
+                type: "text",
+                text: texto,
+                annotations: [
+                  {
+                    type: "speech_metadata",
+                    style: estilo,
+                  },
+                ],
               },
             ],
           },
         ],
-      },
-    ],
-    response_format: { type: "audio" },
-    generation_config: {
-      speech_config: [{ voice: voz }],
-    },
-  });
+        response_format: { type: "audio" },
+        generation_config: {
+          speech_config: [{ voice: voz }],
+        },
+      });
 
-  const audio = extraerAudioDeInteraccion(interaction);
-  return Buffer.from(audio.data, "base64");
+      const audio = extraerAudioDeInteraccion(interaction);
+      return Buffer.from(audio.data, "base64");
+    } catch (err) {
+      ultimoError = err;
+      const mensaje = String(err?.message || err);
+      if (/per day|daily/i.test(mensaje)) {
+        throw new Error(
+          `Límite diario de la API de Gemini alcanzado (${mensaje}). Los segmentos ya generados quedaron guardados en tools/tts/.cache/ para reanudar sin repetirlos.`
+        );
+      }
+      if (intento < pausasReintentoMs.length) {
+        const esperaMs = pausasReintentoMs[intento];
+        console.warn(
+          `    Reintento ${intento + 1}/${pausasReintentoMs.length} tras error (${mensaje}); esperando ${esperaMs / 1000}s...`
+        );
+        await esperar(esperaMs);
+      }
+    }
+  }
+
+  throw ultimoError;
 }
 
 async function main() {
@@ -185,6 +229,8 @@ async function main() {
   const forzar = tieneBandera("--forzar");
   const usarLite = tieneBandera("--lite");
   const filtro = leerArgumento("--solo");
+  const bitrate = leerArgumento("--bitrate") || "64k";
+  const concurrencia = Math.max(1, Number(leerArgumento("--concurrencia") || 2));
 
   const modelo = usarLite ? "gemini-3.8-flash-lite-tts" : "gemini-3.8-flash-tts";
   const voz = await resolverVoz();
@@ -213,7 +259,7 @@ async function main() {
     await fs.mkdir(CARPETA_AUDIO, { recursive: true });
   }
 
-  console.log(`Modelo: ${modelo} | Voz: ${voz}${dryRun ? " | MODO SIMULACIÓN (--dry-run)" : ""}\n`);
+  console.log(`Modelo: ${modelo} | Voz: ${voz}${dryRun ? " | MODO SIMULACIÓN (--dry-run)" : ` | Concurrencia: ${concurrencia}`}\n`);
 
   for (const pieza of piezasObjetivo) {
     const rutaHtml = path.join(RAIZ_PROYECTO, pieza.archivoHtml);
@@ -250,26 +296,67 @@ async function main() {
       continue;
     }
 
-    const partesWav = [];
-    for (let i = 0; i < segmentos.length; i++) {
-      const seg = segmentos[i];
-      process.stdout.write(`  Generando segmento ${i + 1}/${segmentos.length}... `);
-      const buffer = await sintetizarSegmento(client, {
-        modelo,
-        voz,
-        estilo: pieza.estilo,
-        texto: seg.texto,
-      });
-      partesWav.push({ buffer, pausaPosteriorMs: seg.pausaPosteriorMs });
-      console.log("ok");
-    }
+    const carpetaCachePieza = path.join(CARPETA_CACHE, pieza.id);
+    await fs.mkdir(carpetaCachePieza, { recursive: true });
+
+    const partesWav = new Array(segmentos.length);
+    let siguienteIndice = 0;
+
+    const trabajador = async () => {
+      while (true) {
+        const idx = siguienteIndice++;
+        if (idx >= segmentos.length) break;
+
+        const seg = segmentos[idx];
+        const clave = hashSegmento({ modelo, voz, estilo: pieza.estilo, texto: seg.texto });
+        const rutaCache = path.join(
+          carpetaCachePieza,
+          `seg-${String(idx + 1).padStart(3, "0")}-${clave}.wav`
+        );
+
+        let buffer;
+        if (await existeArchivo(rutaCache)) {
+          buffer = await fs.readFile(rutaCache);
+          console.log(`  Segmento ${idx + 1}/${segmentos.length}: caché`);
+        } else {
+          buffer = await sintetizarSegmento(client, {
+            modelo,
+            voz,
+            estilo: pieza.estilo,
+            texto: seg.texto,
+          });
+          await fs.writeFile(rutaCache, buffer);
+          console.log(`  Segmento ${idx + 1}/${segmentos.length}: ok`);
+        }
+
+        partesWav[idx] = { buffer, pausaPosteriorMs: seg.pausaPosteriorMs };
+      }
+    };
+
+    const workers = Array.from({ length: Math.min(concurrencia, segmentos.length) }, () => trabajador());
+    await Promise.all(workers);
 
     const { buffer: wavFinal, duracionSegundos } = concatenarWavs(partesWav);
-    await fs.writeFile(rutaSalida, wavFinal);
-    const tamanoMb = (wavFinal.length / (1024 * 1024)).toFixed(2);
-    console.log(
-      `  Guardado: assets/audio/${pieza.salida} (${formatearDuracion(duracionSegundos)}, ${tamanoMb} MB)\n`
-    );
+
+    if (pieza.formato === "mp3") {
+      const rutaWavTemporal = path.join(carpetaCachePieza, `${pieza.id}.wav`);
+      await fs.writeFile(rutaWavTemporal, wavFinal);
+      console.log(`  Comprimiendo a MP3 (${bitrate}, mono 24 kHz)...`);
+      await convertirWavAMp3(rutaWavTemporal, rutaSalida, bitrate);
+      const statMp3 = await fs.stat(rutaSalida);
+      const tamanoMb = (statMp3.size / (1024 * 1024)).toFixed(2);
+      console.log(
+        `  Guardado: assets/audio/${pieza.salida} (${formatearDuracion(duracionSegundos)}, ${tamanoMb} MB)\n`
+      );
+    } else {
+      await fs.writeFile(rutaSalida, wavFinal);
+      const tamanoMb = (wavFinal.length / (1024 * 1024)).toFixed(2);
+      console.log(
+        `  Guardado: assets/audio/${pieza.salida} (${formatearDuracion(duracionSegundos)}, ${tamanoMb} MB)\n`
+      );
+    }
+
+    await fs.rm(carpetaCachePieza, { recursive: true, force: true });
   }
 }
 
