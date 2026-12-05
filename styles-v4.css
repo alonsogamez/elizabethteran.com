@@ -1201,7 +1201,6 @@ h2 {
 
 .form-contacto[hidden],
 .campo-error[hidden],
-.contacto-directo button[hidden],
 .trampa {
   display: none;
 }
@@ -1297,8 +1296,7 @@ h2 {
   accent-color: var(--lila-profundo);
 }
 
-.acepto a,
-.contacto-directo a {
+.acepto a {
   color: var(--lila-profundo);
   text-underline-offset: 3px;
 }
@@ -1329,23 +1327,6 @@ h2 {
   font-family: var(--display);
   font-size: 1.8rem;
   line-height: 1.25;
-}
-
-.contacto-directo {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-  color: var(--lila-texto);
-}
-
-.contacto-directo button {
-  margin-left: 0.4rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid #857c9c;
-  border-radius: 999px;
-  background: none;
-  color: var(--lila-profundo);
-  font: inherit;
-  cursor: pointer;
 }
 
 /* PÁGINA DE TEXTO (aviso de privacidad) */
